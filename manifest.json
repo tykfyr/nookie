@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Nookie",
+  "version": "1.0.0",
+  "description": "Automatically rejects cookie consent banners when safe, explicit reject controls are detected.",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "src/config.js",
+        "src/logger.js",
+        "src/matcher.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "nookie@internal.local",
+      "strict_min_version": "109.0"
+    }
+  }
+}
